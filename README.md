@@ -1,4 +1,4 @@
-# local-rag
+# System RAG local
 RAG local para entender realmente qué ocurre detrás de un sistema de IA.
 
 ## Initializacion
