@@ -19,9 +19,9 @@ function getExtension(name: string): string | null {
 
 export async function POST(req: Request) {
   const formData = await req.formData();
-  const file = formData.get('file') as File | null;
+  const file = formData.get('file') as File;
 
-  if (!file) {
+  /* if (!file) {
     return NextResponse.json({ error: 'No file provided' }, { status: 400 });
   }
 
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
       { error: 'Unsupported file type. Upload .pdf, .txt, or .md' },
       { status: 400 }
     );
-  }
+  } */
 
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
@@ -49,22 +49,23 @@ export async function POST(req: Request) {
 
   // 2. Parse the file
   try {
-    if (kind === 'pdf') {
+    /* if (kind === 'pdf') {
       const parser = new PDFParse({ data: arrayBuffer });
       const result = await parser.getText();
       text = result.text;
       pages = result.total;
     } else {
       text = buffer.toString('utf-8');
-    }
+    } */
+    text = buffer.toString('utf-8');
   } catch {
     return NextResponse.json({ error: 'Failed to parse file' }, { status: 500 });
   }
 
   // 3. Check if the text is empty
-  if (!text.trim()) {
+  /* if (!text.trim()) {
     return NextResponse.json({ error: 'No text content found in file' }, { status: 400 });
-  }
+  } */
 
   // 4. Chunk
   const chunks = chunkText(text, 500, 50);

@@ -1,11 +1,11 @@
-import ChatInput from "./components/ChatInput";
-import PdfUploader from "./components/PdfUploader";
+import ChatConversation from "./components/ChatConversation";
+import Sidebar from "./components/Sidebar";
 
 export default function Home() {
   return (
-    <main className="flex flex-col justify-center items-center">
-      <PdfUploader />
-      <ChatInput />
+    <main className="flex h-screen w-screen overflow-hidden">
+      <Sidebar />
+      <ChatConversation />
     </main>
   );
 }
